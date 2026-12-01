@@ -269,9 +269,9 @@ footer{background:var(--volt);color:rgba(255,255,255,.6);padding:36px 0;border-t
 
 <section class="anfrage" id="anfrage">
   <div class="wrap">
-    <div class="eyebrow" style="color:var(--glight)">Kostenlos &amp; unverbindlich</div>
-    <h2>Check in Hamburg anfragen.</h2>
-    <p class="lead">Sag uns, um welches Fahrzeug es geht, wir melden uns innerhalb von 24 Stunden mit den Details und einem Terminvorschlag.</p>
+    <div class="eyebrow" style="color:var(--glight)">Weihnachtsaktion · 100 € Geschenkgutschein</div>
+    <h2>Weihnachts-Gutschein sichern.</h2>
+    <p class="lead">Verschenke ein geprüftes E-Auto oder sichere dir den Rabatt selbst. Sag uns, welches E-Auto gesucht wird, wir melden uns innerhalb von 24 Stunden und sichern dir die 100 € Weihnachtsaktion. Einlösbar bis 31.03.2027.</p>
     <div class="form-card" id="form-box">
       <div id="hh-form">
         <div class="grid2">
@@ -280,15 +280,15 @@ footer{background:var(--volt);color:rgba(255,255,255,.6);padding:36px 0;border-t
         </div>
         <div class="fg"><label for="hh-email">E-Mail *</label><input type="email" id="hh-email" placeholder="name@beispiel.de" autocomplete="email"></div>
         <div class="grid2">
-          <div class="fg"><label for="hh-fzg">Fahrzeug</label><input type="text" id="hh-fzg" placeholder="z. B. VW ID.4, 2023"></div>
+          <div class="fg"><label for="hh-fzg">Wunsch-E-Auto</label><input type="text" id="hh-fzg" placeholder="z. B. VW ID.4, 2023 oder noch offen"></div>
           <div class="fg"><label for="hh-ort">Standort (PLZ oder Stadtteil)</label><input type="text" id="hh-ort" placeholder="z. B. 20095 Hamburg"></div>
         </div>
         <label class="consent"><input type="checkbox" id="hh-consent"><span>Ich stimme der Verarbeitung meiner Daten gemäß der <a href="https://amperillo.de/datenschutz" style="color:var(--gdark)">Datenschutzerklärung</a> zu. *</span></label>
-        <button type="button" class="form-submit" onclick="hhSubmit()">Kostenlos anfragen →</button>
+        <button type="button" class="form-submit" onclick="hhSubmit()">Gutschein sichern →</button>
       </div>
       <div class="form-ok" id="hh-ok">
-        <h3>Anfrage erhalten!</h3>
-        <p>Danke! Wir melden uns innerhalb von 24 Stunden bei dir. Du erreichst uns jederzeit auch unter hallo@amperillo.de.</p>
+        <h3>Gutschein-Anfrage erhalten!</h3>
+        <p>Danke! Wir melden uns innerhalb von 24 Stunden bei dir und sichern dir die 100 € Weihnachtsaktion. Du erreichst uns jederzeit auch unter hallo@amperillo.de.</p>
       </div>
     </div>
   </div>
@@ -327,13 +327,13 @@ function hhSubmit(){
   const name=v('hh-name'),tel=v('hh-tel'),email=v('hh-email');
   if(!name||!tel||!/.+@.+\..+/.test(email)){alert('Bitte Name, Telefon und eine gültige E-Mail ausfüllen.');return;}
   const btn=document.querySelector('.form-submit');btn.disabled=true;btn.textContent='Wird gesendet…';
-  const data={_subject:'HAMBURG-ANFRAGE: '+name,formular:'landingpage_hamburg',name:name,telefon:tel,email:email,
+  const data={_subject:'WEIHNACHTSAKTION: '+name,formular:'weihnachtsaktion_hamburg',aktion:'Weihnachten 100 EUR',name:name,telefon:tel,email:email,
     fahrzeug:v('hh-fzg'),standort:v('hh-ort')||'Hamburg'};
   fetch(HH_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
     .then(r=>{if(r.ok){document.getElementById('hh-form').style.display='none';document.getElementById('hh-ok').style.display='block';
-      if(typeof gtag==='function'){gtag('event','hamburg_anfrage',{event_category:'conversion'});}}
+      if(typeof gtag==='function'){gtag('event','weihnachts_anfrage',{event_category:'conversion'});}}
       else{throw new Error('fail');}})
-    .catch(()=>{btn.disabled=false;btn.textContent='Kostenlos anfragen →';alert('Das hat nicht geklappt. Bitte versuch es erneut oder schreib an hallo@amperillo.de.');});
+    .catch(()=>{btn.disabled=false;btn.textContent='Gutschein sichern →';alert('Das hat nicht geklappt. Bitte versuch es erneut oder schreib an hallo@amperillo.de.');});
 }
 // ── COOKIE / GA ───────────────────────────
 function loadGA(){const ID='G-F4ZWWXGTQP';const s=document.createElement('script');s.src='https://www.googletagmanager.com/gtag/js?id='+ID;s.async=true;document.head.appendChild(s);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('js',new Date());gtag('config',ID,{'anonymize_ip':true});}
